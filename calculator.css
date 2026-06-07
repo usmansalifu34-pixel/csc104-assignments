@@ -1,0 +1,47 @@
+body{
+    font-size: 25px;
+    text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+}
+
+#calcbox{
+    border: 2px solid black;
+    max-width: 250px;
+    overflow: auto;
+    background-color: black;
+    border-radius: 25px;
+}
+#calcbox #display{
+    height: 40px;
+    width: 220px;
+    font-size: 30px;
+    text-align: right;
+    margin-top: 10px;
+    margin-left: 2px;
+    margin-right: 2px;
+    border-bottom: 2px solid black;
+}
+#buts{
+    border:2px solid;
+    background-color: grey;
+   
+}
+#calcbox #row1{
+   border: 1px solid white;
+   text-align: center;
+   margin:20px
+}
+#calcbox .buttons button{
+    border-radius: 25px;
+    border: 1px solid grey;
+    color: white;
+    background-color: black;
+    padding: 5px 15px;
+}
+#calcbox .buttons button:hover{
+    opacity: 0.6; 
+    cursor: pointer;
+}
+

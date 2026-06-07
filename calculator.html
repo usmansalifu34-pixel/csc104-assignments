@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link href="calculator.css" rel="stylesheet">
+</head>
+<body>
+    <div id="calcbox">
+        <input id="display" readonly><br><br>
+        <div id="buts">
+            <div id="row1" class="buttons">
+               
+                <button onclick="cleardisplay()"> AC </button>
+                <button onclick="addtodisplay('/')" id="speclbut">&divide;</button>
+            </div>
+            <div id="row2" class="buttons">
+                <button onclick="addtodisplay('7')">7</button>
+                <button onclick="addtodisplay('8')">8</button>
+                <button onclick="addtodisplay('9')">9</button>
+                <button id="speclbut" onclick="addtodisplay('*')">X</button>
+
+            </div>
+            <div id="row3" class="buttons">
+                <button onclick="addtodisplay('4')">4</button>
+                <button onclick="addtodisplay('5')">5</button>
+                <button onclick="addtodisplay('6')">6</button>
+                <button id="speclbut" onclick="addtodisplay('-')">-</button>
+            </div>
+            <div id="row4" class="buttons">
+                <button onclick="addtodisplay('1')">1</button>
+                <button onclick="addtodisplay('2')">2</button>
+                <button onclick="addtodisplay('3')">3</button>
+                <button onclick="addtodisplay('+')" id="speclbut">+</button>
+            </div>
+            <div class="buttons" id="lastrow">
+                <button onclick="addtodisplay('0')">0</button>
+                <button onclick="addtodisplay('.')">.</button>
+                <button onclick="calculate()" id="speclbut">=</button>
+            </div>
+        </div>
+    </div>
+    <script src="calculator.js"></script>
+</body>
+</html>
