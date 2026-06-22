@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 2 — DOM & JavaScript</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0D1117;
+      color: #E6EDF3;
+      padding: 40px 16px 60px;
+      min-height: 100vh;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .page-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #58A6FF;
+      margin-bottom: 8px;
+    }
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── Card ── */
+    .card {
+      max-width: 820px;
+      margin: 0 auto 36px;
+      background: #161B22;
+      border: 1px solid #30363D;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #21262D;
+      border-bottom: 1px solid #30363D;
+    }
+    .task-badge {
+      background: #1F4E7F;
+      color: #58A6FF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid #58A6FF33;
+    }
+    .card-title { font-size: 0.95rem; font-weight: 600; }
+
+    /* ── Table ── */
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+    thead tr { background: #1C2128; }
+    thead th {
+      padding: 10px 18px;
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #8B949E;
+      border-bottom: 1px solid #30363D;
+    }
+
+    tbody tr:hover { background: #1C2128; }
+    tbody td { padding: 12px 18px; border-bottom: 1px solid #21262D; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .class-row td {
+      background: #21262D;
+      padding: 7px 18px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8B949E;
+      cursor: default;
+    }
+    .class-row:hover { background: #21262D !important; }
+
+    .avg-val {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-pass { background: #1A3D2B; color: #3FB950; border: 1px solid #3FB95044; }
+    .badge-fail { background: #3D1A1A; color: #F85149; border: 1px solid #F8514944; }
+
+    /* ── Form ── */
+    .form-body { padding: 24px 28px; }
+
+    .field { margin-bottom: 22px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8B949E;
+      margin-bottom: 7px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .form-input {
+      flex: 1;
+      background: #0D1117;
+      border: 1.5px solid #30363D;
+      border-radius: 8px;
+      color: #E6EDF3;
+      padding: 10px 14px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .form-input:focus  { border-color: #58A6FF; box-shadow: 0 0 0 3px #58A6FF22; }
+    .form-input.valid  { border-color: #3FB950; box-shadow: 0 0 0 3px #3FB95022; }
+    .form-input.invalid{ border-color: #F85149; box-shadow: 0 0 0 3px #F8514922; }
+
+    .hint {
+      font-size: 0.72rem;
+      color: #8B949E;
+      margin-top: 5px;
+      padding-left: 2px;
+    }
+
+    .feedback {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+      min-width: 210px;
+    }
+    .feedback.show { opacity: 1; }
+    .feedback.ok  { background: #1A3D2B; color: #3FB950; border: 1px solid #3FB95044; }
+    .feedback.err { background: #3D1A1A; color: #F85149; border: 1px solid #F8514944; }
+  </style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-label">DOM &amp; JavaScript</div>
+  <div class="page-title">Assignment 2</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TASK 1 — JSON parse → averages → table
+════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="task-badge">Task 1</span>
+    <span class="card-title">Student Results Table</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>CSC 101</th>
+        <th>CSC 102</th>
+        <th>CSC 103</th>
+        <th>Average</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TASK 2 — Real-time form validator
+════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-header">
+    <span class="task-badge">Task 2</span>
+    <span class="card-title">Registration Form Validator</span>
+  </div>
+  <div class="form-body">
+
+    <div class="field">
+      <label for="username">Username</label>
+      <div class="input-row">
+        <input class="form-input" type="text" id="username" placeholder="e.g. usman01">
+        <div class="feedback" id="fb-username"></div>
+      </div>
+      <div class="hint">Alphanumeric only · 5–15 characters</div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="input-row">
+        <input class="form-input" type="password" id="password" placeholder="Min 8 characters">
+        <div class="feedback" id="fb-password"></div>
+      </div>
+      <div class="hint">Min 8 chars · At least 1 uppercase · 1 digit · 1 special character</div>
+    </div>
+
+    <div class="field">
+      <label for="phone">Nigerian Phone Number</label>
+      <div class="input-row">
+        <input class="form-input" type="text" id="phone" placeholder="+234XXXXXXXXXX">
+        <div class="feedback" id="fb-phone"></div>
+      </div>
+      <div class="hint">Format: +234 followed by 10 digits</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   TASK 1  –  Parse JSON → compute averages → render table
+───────────────────────────────────────────────────────────── */
+
+const schoolData =
+  '{"classA":[' +
+    '{"name":"Amara",   "CSC101":72,"CSC102":55,"CSC103":68},' +
+    '{"name":"Chidi",   "CSC101":40,"CSC102":48,"CSC103":35},' +
+    '{"name":"Ngozi",   "CSC101":65,"CSC102":90,"CSC103":78},' +
+    '{"name":"Emeka",   "CSC101":60,"CSC102":52,"CSC103":44}],' +
+  '"classB":[' +
+    '{"name":"Fatima",  "CSC101":91,"CSC102":88,"CSC103":95},' +
+    '{"name":"Tunde",   "CSC101":30,"CSC102":45,"CSC103":50},' +
+    '{"name":"Blessing","CSC101":77,"CSC102":63,"CSC103":70},' +
+    '{"name":"Seun",    "CSC101":55,"CSC102":49,"CSC103":58}]}';
+
+const parsed = JSON.parse(schoolData);
+const tbody  = document.getElementById("tableBody");
+const PASS   = 50;
+
+function renderClass(label, students) {
+  // Divider row
+  const divRow = document.createElement("tr");
+  divRow.className = "class-row";
+  divRow.innerHTML = `<td colspan="6">Class ${label}</td>`;
+  tbody.appendChild(divRow);
+
+  students.forEach(function(s) {
+    const avg    = (s.CSC101 + s.CSC102 + s.CSC103) / 3;
+    const passed = avg >= PASS;
+    const tr     = document.createElement("tr");
+
+    tr.innerHTML =
+      `<td>${s.name}</td>` +
+      `<td>${s.CSC101}</td>` +
+      `<td>${s.CSC102}</td>` +
+      `<td>${s.CSC103}</td>` +
+      `<td><span class="avg-val">${avg.toFixed(2)}</span></td>` +
+      `<td><span class="badge ${passed ? 'badge-pass' : 'badge-fail'}">` +
+        `${passed ? '✓ Pass' : '✗ Fail'}</span></td>`;
+
+    tbody.appendChild(tr);
+  });
+}
+
+renderClass("A", parsed.classA);
+renderClass("B", parsed.classB);
+
+
+/* ─────────────────────────────────────────────────────────────
+   TASK 2  –  Real-time form validator with regex
+───────────────────────────────────────────────────────────── */
+
+const RULES = {
+  username: {
+    // alphanumeric, 5–15 characters
+    re:  /^[a-zA-Z0-9]{5,15}$/,
+    ok:  "✓ Valid username",
+    err: "✗ 5–15 alphanumeric characters only"
+  },
+  password: {
+    // min 8 chars | ≥1 uppercase | ≥1 digit | ≥1 special char
+    re:  /^(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{8,}$/,
+    ok:  "✓ Strong password",
+    err: "✗ Add uppercase, digit & special char"
+  },
+  phone: {
+    // +234 followed by exactly 10 digits
+    re:  /^\+234\d{10}$/,
+    ok:  "✓ Valid Nigerian number",
+    err: "✗ Must be +234 + 10 digits"
+  }
+};
+
+Object.keys(RULES).forEach(function(id) {
+  const input = document.getElementById(id);
+  const fb    = document.getElementById("fb-" + id);
+  const rule  = RULES[id];
+
+  input.addEventListener("input", function() {
+    if (this.value === "") {
+      this.classList.remove("valid", "invalid");
+      fb.className  = "feedback";
+      fb.textContent = "";
+      return;
+    }
+    const isValid = rule.re.test(this.value);
+    this.classList.toggle("valid",    isValid);
+    this.classList.toggle("invalid", !isValid);
+    fb.className  = "feedback show " + (isValid ? "ok" : "err");
+    fb.textContent = isValid ? rule.ok : rule.err;
+  });
+});
+</script>
+</body>
+</html>

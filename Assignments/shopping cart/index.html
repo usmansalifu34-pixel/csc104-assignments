@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="items">
+        <div class="item">
+            <h3>Name: Nike shoes</h3>
+            <label for="cost">price:</label>
+            <input type="number" readonly value="25000">
+            <button onclick="addtocart(event)" class="button">Add to cart</button>
+        </div>
+        <div class="item">
+            <h3>Name: WWE title belt merch</h3>
+            <label for="cost">price:</label>
+            <input type="number" readonly value="20000">
+            <button onclick="addtocart(event)" class="button">Add to cart</button>
+        </div>
+        <div class="item">
+            <h3>Name: Play station 5</h3>
+            <label for="cost">price:</label>
+            <input type="number" readonly value="500000">
+            <button onclick="addtocart(event)" class="button">Add to cart</button>
+        </div>
+        <div class="item">
+            <h3>Name: iphone 16</h3>
+            <label for="cost">price:</label>
+            <input type="number" readonly value="950000">
+            <button onclick="addtocart(event)" class="button">Add to cart</button>
+        </div>
+        <div class="item">
+            <h3>Name: MacBook pro</h3>
+            <label for="cost">price:</label>
+            <input type="number" readonly value="2500000">
+            <button onclick="addtocart(event)" class="button">Add to cart</button>
+        </div>
+    </div>
+    <div id="display">
+        <h4 id="total">Total: $</h4>
+        <table>
+           
+        </table>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
